@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Churrería Chocolatería La Fábrica · Azuqueca de Henares</title>
+<meta name="description" content="Churros y chocolate hechos cada mañana en Azuqueca de Henares. Encargos por WhatsApp." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --espresso:#3a1f0d; --cocoa:#5e3a1c; --caramel:#c08e4e; --cream:#fbf6ee; --milk:#fffaf2; --line:#e8d9c2; --accent:#b53d18; }
+  html,body{background:var(--milk);color:var(--espresso);font-family:'Inter',ui-sans-serif,system-ui;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Lora',ui-serif,Georgia,serif;letter-spacing:-0.01em;}
+  .price-tag{font-family:'Lora',serif;font-weight:600;}
+  .product-card{transition:transform .25s ease,box-shadow .25s ease;}
+  .product-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(58,31,13,0.12);}
+  .chip{background:rgba(58,31,13,0.08);border:1px solid rgba(58,31,13,0.12);}
+</style>
+</head>
+<body class="min-h-screen">
+
+<a href="https://wa.me/34636592316?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo." target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-[var(--accent)] text-white px-5 py-3 rounded-full font-semibold shadow-lg shadow-black/20 hover:scale-105 transition-transform" aria-label="WhatsApp">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.595 5.385l-.999 3.648 3.893-.732z"/></svg>
+  <span class="hidden sm:inline">Encargar</span>
+</a>
+
+<header class="sticky top-0 z-40 backdrop-blur bg-[var(--milk)]/85 border-b border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--espresso)] text-[var(--cream)] font-serif text-lg">LF</span>
+      <div class="leading-tight">
+        <div class="font-semibold tracking-tight">La Fábrica</div>
+        <div class="text-[10px] text-[var(--cocoa)]/70 uppercase tracking-widest">Churrería · Chocolatería</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-[var(--cocoa)]">
+      <a href="#productos" class="hover:text-[var(--accent)] transition-colors">Productos</a>
+      <a href="#historia" class="hover:text-[var(--accent)] transition-colors">La casa</a>
+      <a href="#visita" class="hover:text-[var(--accent)] transition-colors">Visítanos</a>
+    </nav>
+    <a href="tel:+34636592316" class="bg-[var(--espresso)] text-[var(--cream)] inline-flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm hover:bg-[var(--cocoa)] transition-colors">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      636 592 316
+    </a>
+  </div>
+</header>
+
+<!-- Hero with churros photo -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-[1.1fr_1fr] gap-10 items-center">
+    <div>
+      <div class="inline-flex items-center gap-3 chip rounded-full px-3 py-1.5 text-xs uppercase tracking-widest mb-6 text-[var(--cocoa)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+        Hecho cada mañana · Azuqueca de Henares
+      </div>
+      <h1 class="text-5xl md:text-7xl font-semibold leading-[1.05] mb-5 text-[var(--espresso)]">
+        Churros recién hechos.<br />
+        <span class="italic text-[var(--accent)]">Chocolate de verdad.</span>
+      </h1>
+      <p class="text-lg text-[var(--cocoa)] mb-8 max-w-lg">
+        Llevamos años haciendo lo de siempre: masa fresca cada mañana, chocolate
+        a la taza espeso, café como toca. Sin atajos.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-10">
+        <a href="https://wa.me/34636592316?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo." target="_blank" rel="noopener"
+           class="bg-[var(--espresso)] text-[var(--cream)] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold hover:bg-[var(--cocoa)] transition-colors">
+          Encargar por WhatsApp
+        </a>
+        <a href="#productos" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold border border-[var(--espresso)] text-[var(--espresso)] hover:bg-[var(--espresso)] hover:text-[var(--cream)] transition-colors">
+          Ver carta
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[var(--cocoa)]">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-500 text-lg">★★★★</span><span class="text-[var(--cocoa)]/40 text-lg">★</span>
+          <span class="font-semibold">3,7 / 5</span>
+          <span class="text-[var(--cocoa)]/70">· 187 reseñas Google</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="rounded-3xl overflow-hidden shadow-2xl shadow-[var(--cocoa)]/25 aspect-[4/5]">
+        <img src="https://images.unsplash.com/photo-1515579171902-e0c5f918b32b?auto=format&fit=crop&w=900&q=80"
+             alt="Churros con chocolate" class="w-full h-full object-cover" loading="eager" />
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-white px-5 py-4 rounded-2xl shadow-xl border border-[var(--line)] hidden sm:block">
+        <div class="font-serif italic text-[var(--accent)] text-lg leading-tight">Ración con chocolate</div>
+        <div class="price-tag text-3xl text-[var(--espresso)]">3,80 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products with real photos -->
+<section id="productos" class="py-20 md:py-28 bg-[var(--milk)]">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="max-w-2xl mb-12">
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--accent)] font-semibold mb-3">La carta</p>
+      <h2 class="text-3xl md:text-5xl font-semibold mb-4 text-[var(--espresso)]">Lo que hacemos en La Fábrica.</h2>
+      <p class="text-[var(--cocoa)] text-lg">Precios orientativos. Para encargos grandes, mejor avisar con un día de antelación.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1702896287488-0a83b9baaab9?auto=format&fit=crop&w=800&q=80" alt="Churros" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Churros</h3>
+            <span class="price-tag text-[var(--accent)]">desde 1,50 €</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">Masa fresca cada mañana, fritos al momento. Crujientes por fuera, esponjosos por dentro.</p>
+        </div>
+      </article>
+
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1505851498219-ee2449c18936?auto=format&fit=crop&w=800&q=80" alt="Porras" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Porras</h3>
+            <span class="price-tag text-[var(--accent)]">desde 2,00 €</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">La porra de toda la vida. Más gruesa, más masa, igual de buena para mojar.</p>
+        </div>
+      </article>
+
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1512035986687-f3cc6aefba8d?auto=format&fit=crop&w=800&q=80" alt="Chocolate a la taza" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Chocolate a la taza</h3>
+            <span class="price-tag text-[var(--accent)]">2,30 €</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">Espeso de verdad, hecho como toca. La cuchara se queda de pie.</p>
+        </div>
+      </article>
+
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1635348965813-fa7d0dfb99d2?auto=format&fit=crop&w=800&q=80" alt="Tartas y postres" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Tartas y postres</h3>
+            <span class="price-tag text-[var(--accent)]">por encargo</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">Tartas de cumpleaños, milhojas, ferreros. Avisa con 24 h para encargo personalizado.</p>
+        </div>
+      </article>
+
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="assets/1000090915__mpl5a0mlp7lw.jpg" alt="Café" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Café y bebidas</h3>
+            <span class="price-tag text-[var(--accent)]">desde 1,30 €</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">Café solo, cortado, con leche. Cacao caliente, granizado en verano.</p>
+        </div>
+      </article>
+
+      <article class="product-card bg-white rounded-2xl border border-[var(--line)] overflow-hidden">
+        <div class="aspect-[5/3] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1557952138-7ed256c23bc5?auto=format&fit=crop&w=800&q=80" alt="Bandejas para llevar" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="p-5">
+          <div class="flex items-baseline justify-between mb-1">
+            <h3 class="text-xl font-semibold">Bandejas para llevar</h3>
+            <span class="price-tag text-[var(--accent)]">desde 8 €</span>
+          </div>
+          <p class="text-sm text-[var(--cocoa)] leading-relaxed">Para fiestas, reuniones de familia, desayunos en la oficina. Pasa o encarga por WhatsApp.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- About — text on photo bg -->
+<section id="historia" class="relative py-20 md:py-28 text-[var(--cream)]" style="background:#180c04;">
+  <div class="absolute inset-0">
+    <img src="assets/1000090917__mpl5a0miyiys.jpg" alt="" class="w-full h-full object-cover" loading="lazy" style="filter:brightness(0.5) saturate(0.7);"/>
+    <div class="absolute inset-0" style="background:rgba(15,7,2,0.55);"></div>
+  </div>
+  <div class="relative max-w-4xl mx-auto px-5 text-center">
+    <p class="text-xs uppercase tracking-[0.2em] text-[var(--caramel)] font-semibold mb-3">La casa</p>
+    <h2 class="text-3xl md:text-5xl font-semibold mb-6 leading-tight">Sin atajos. Sin prisas.</h2>
+    <p class="text-lg text-[var(--cream)]/90 leading-relaxed mb-10">
+      En La Fábrica hacemos la masa por la mañana, freímos al momento y servimos
+      el chocolate como tiene que ser: espeso, oscuro, hecho a fuego lento.
+      Nada congelado, nada precocinado. Solo lo de siempre, bien hecho.
+    </p>
+    <div class="grid sm:grid-cols-3 gap-6 text-left">
+      <div class="border-t border-[var(--caramel)]/40 pt-4">
+        <div class="font-serif text-3xl text-[var(--caramel)] mb-1">187</div>
+        <div class="text-sm text-[var(--cream)]/75">reseñas en Google</div>
+      </div>
+      <div class="border-t border-[var(--caramel)]/40 pt-4">
+        <div class="font-serif text-3xl text-[var(--caramel)] mb-1">Cada<br/>mañana</div>
+        <div class="text-sm text-[var(--cream)]/75">la masa se hace fresca</div>
+      </div>
+      <div class="border-t border-[var(--caramel)]/40 pt-4">
+        <div class="font-serif text-3xl text-[var(--caramel)] mb-1">A la<br/>antigua</div>
+        <div class="text-sm text-[var(--cream)]/75">chocolate a fuego lento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="visita" class="py-20 md:py-28 bg-[var(--milk)]">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] text-[var(--accent)] font-semibold mb-3">Visítanos</p>
+      <h2 class="text-3xl md:text-5xl font-semibold mb-6 text-[var(--espresso)]">Te esperamos en<br/>Av. de Meco.</h2>
+
+      <div class="space-y-4 text-[var(--espresso)] mb-8">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 mt-0.5 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2C20 17.5 12 22 12 22z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="font-semibold">Dirección</div>
+            <div class="text-[var(--cocoa)] text-sm">Av. de Meco, S/N · 19200 Azuqueca de Henares, Guadalajara</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 mt-0.5 text-[var(--accent)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <div class="font-semibold">Horario habitual</div>
+            <div class="text-[var(--cocoa)] text-sm">Lunes a sábado · 7:00 — 13:30 y 17:00 — 20:30<br/>Domingo · 8:30 — 13:30</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="https://wa.me/34636592316?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20encargo." target="_blank" rel="noopener" class="bg-[var(--accent)] text-white inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold hover:bg-[var(--cocoa)] transition-colors">
+          Encargar por WhatsApp
+        </a>
+        <a href="tel:+34636592316" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold border border-[var(--espresso)] text-[var(--espresso)] hover:bg-[var(--espresso)] hover:text-[var(--cream)] transition-colors">
+          636 592 316
+        </a>
+      </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-[var(--line)] min-h-[360px]">
+      <iframe
+        src="https://www.google.com/maps?q=Churreria+Chocolateria+La+Fabrica+Martos+Azuqueca+de+Henares&output=embed"
+        width="100%" height="100%" style="border:0;min-height:360px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="La Fábrica en Google Maps"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[var(--espresso)] text-[var(--cream)]/70 py-10">
+  <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row justify-between gap-6 text-sm">
+    <div>
+      <div class="font-serif text-lg text-[var(--cream)] mb-1">La Fábrica · Churrería Chocolatería</div>
+      <div>Av. de Meco, S/N · Azuqueca de Henares</div>
+    </div>
+    <div class="flex flex-col gap-1">
+      <a href="tel:+34636592316" class="hover:text-white">+34 636 592 316</a>
+      <a href="https://wa.me/34636592316" target="_blank" rel="noopener" class="hover:text-white">WhatsApp</a>
+    </div>
+    <div class="text-[var(--cream)]/40 text-xs self-end">© La Fábrica · web por Nulix</div>
+  </div>
+</footer>
+
+</body>
+</html>
